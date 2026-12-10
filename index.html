@@ -4,30 +4,101 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>김유영 | 보안 지망생</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Malgun Gothic", sans-serif; background: #f7f7f5; color: #1f1f1f; line-height: 1.55; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+    header { margin-bottom: 18px; }
+    h1 { font-size: 28px; margin: 0 0 4px; }
+    .intro { margin: 0; font-size: 17px; color: #333; }
+    .layout { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; }
+    h2 { font-size: 20px; margin: 0 0 10px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { background: #fff; border: 1px solid #ccc; border-radius: 10px; padding: 14px; }
+    h3 { font-size: 17px; margin: 0 0 6px; color: #0b3d75; }
+    .result { margin: 0 0 10px; font-size: 15px; }
+    button { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid #0b3d75; border-radius: 6px; background: #fff; color: #0b3d75; cursor: pointer; }
+    button:hover { background: #e8eef6; }
+    button:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+    .detail { margin: 10px 0 0; padding-left: 18px; font-size: 14px; }
+    .side { background: #fff; border: 1px solid #ccc; border-radius: 10px; padding: 14px; }
+    .side ul { margin: 0 0 12px; padding-left: 18px; font-size: 15px; }
+    h4 { font-size: 15px; margin: 0 0 4px; }
+    @media (max-width: 800px) { .layout, .cards { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
   <main>
-    <h1>김유영</h1>
-    <p>문제를 책임지고 꼼꼼하게 분석해서 해결하는 보안 지망생입니다.</p>
+    <header>
+      <h1>김유영</h1>
+      <p class="intro">문제를 책임지고 꼼꼼하게 분석해서 해결하는 보안 지망생입니다.</p>
+    </header>
 
-    <h2>강점</h2>
-    <ul>
-      <li>책임감</li>
-      <li>해결력</li>
-      <li>분석력</li>
-    </ul>
+    <div class="layout">
+      <section aria-labelledby="strength-title">
+        <h2 id="strength-title">강점</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>분석력</h3>
+            <p class="result">근거: 남들이 놓친 단서를 찾아 잘못된 판단을 바로잡음</p>
+            <button type="button" aria-expanded="false" aria-controls="d1">자세히 보기</button>
+            <ul class="detail" id="d1" hidden>
+              <li>상황: 데이터 라벨러로 CCTV 영상을 검수하던 중 판단이 엇갈린 장면이 있었습니다.</li>
+              <li>행동: 영상을 다시 확인해 가려진 문에서 나온 사람인지를 단서로 근거를 찾았습니다.</li>
+              <li>결과: 그 근거로 잘못된 판단을 바로잡았습니다.</li>
+            </ul>
+          </article>
 
-    <h2>교육</h2>
-    <ul>
-      <li>SKT 뉴딜 보안 과정</li>
-      <li>SK쉴더스 루키즈</li>
-    </ul>
+          <article class="card">
+            <h3>해결력</h3>
+            <p class="result">근거: 3주로 잡힌 웹 구축을 1주 만에 끝냄</p>
+            <button type="button" aria-expanded="false" aria-controls="d2">자세히 보기</button>
+            <ul class="detail" id="d2" hidden>
+              <li>상황: 보안 프로젝트에서 웹이 먼저 완성돼야 다른 작업이 가능했고, 웹과 DB는 처음이었습니다.</li>
+              <li>행동: 연휴를 활용해 하루 단위로 만들 페이지와 기능을 나눠 계획했습니다.</li>
+              <li>결과: 1주 만에 웹 구축과 DB 연결을 마쳐 팀원들이 일정에 여유를 갖고 공격 실습과 로그 분석을 진행했습니다.</li>
+            </ul>
+          </article>
 
-    <h2>자격증</h2>
-    <ul>
-      <li>네트워크관리사 2급</li>
-      <li>리눅스마스터 2급</li>
-    </ul>
+          <article class="card">
+            <h3>책임감</h3>
+            <p class="result">근거: 데이터 검수 업무를 약 3년간 같은 기준으로 이어 감</p>
+            <button type="button" aria-expanded="false" aria-controls="d3">자세히 보기</button>
+            <ul class="detail" id="d3" hidden>
+              <li>상황: 데이터 라벨링·검수 업무는 매일 같은 기준으로 많은 양을 확인해야 했습니다.</li>
+              <li>행동: 오류가 나오면 넘기지 않고 원인을 따져 보고, 유형별로 분류해 정리했습니다.</li>
+              <li>결과: 약 3년간 여러 회사에서 검수 업무를 맡아 이어 갔습니다.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <aside class="side" aria-labelledby="activity-title">
+        <h2 id="activity-title">활동</h2>
+        <h4>교육</h4>
+        <ul>
+          <li>SKT 뉴딜 보안 과정 (수강 중)</li>
+          <li>SK쉴더스 루키즈 (수료)</li>
+        </ul>
+        <h4>자격증</h4>
+        <ul>
+          <li>네트워크관리사 2급</li>
+          <li>리눅스마스터 2급</li>
+        </ul>
+      </aside>
+    </div>
   </main>
+
+  <script>
+    document.querySelectorAll('button[aria-controls]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('aria-controls'));
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        target.hidden = open;
+        btn.textContent = open ? '자세히 보기' : '접기';
+      });
+    });
+  </script>
 </body>
 </html>

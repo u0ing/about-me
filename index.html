@@ -1,108 +1,606 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>김유영 | 보안 지망생</title>
+  <meta name="theme-color" content="#f5f8fc">
+  <title>김유영 | Security Portfolio</title>
   <style>
+    :root {
+      --page: #f4f7fc;
+      --surface: #ffffff;
+      --surface-blue: #e8f1fc;
+      --ink: #172033;
+      --muted: #43516a;
+      --blue: #155b96;
+      --blue-dark: #10456f;
+      --line: #c5d0df;
+      --orange: #c9432b;
+      --shadow: 0 10px 28px rgba(28,55,88,.07);
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Malgun Gothic", sans-serif; background: #f7f7f5; color: #1f1f1f; line-height: 1.55; }
-    main { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
-    header { margin-bottom: 18px; }
-    h1 { font-size: 28px; margin: 0 0 4px; }
-    .intro { margin: 0; font-size: 17px; color: #333; }
-    .layout { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; }
-    h2 { font-size: 20px; margin: 0 0 10px; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
-    .card { background: #fff; border: 1px solid #ccc; border-radius: 10px; padding: 14px; }
-    h3 { font-size: 17px; margin: 0 0 6px; color: #0b3d75; }
-    .result { margin: 0 0 10px; font-size: 15px; }
-    button { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid #0b3d75; border-radius: 6px; background: #fff; color: #0b3d75; cursor: pointer; }
-    button:hover { background: #e8eef6; }
-    button:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
-    .detail { margin: 10px 0 0; padding-left: 18px; font-size: 14px; }
-    .side { background: #fff; border: 1px solid #ccc; border-radius: 10px; padding: 14px; }
-    .side ul { margin: 0 0 12px; padding-left: 18px; font-size: 15px; }
-    .side h3 { font-size: 15px; margin: 0 0 4px; color: #1f1f1f; }
-a { color: #0b3d75; }
-    @media (max-width: 800px) { .layout, .cards { grid-template-columns: 1fr; } }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        linear-gradient(rgba(31,72,112,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31,72,112,.035) 1px, transparent 1px),
+        var(--page);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: Pretendard, "Noto Sans KR",
+        "Malgun Gothic", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+
+    a { color: var(--blue-dark); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
+    .topbar {
+      min-height: 66px;
+      display: flex;
+      background: var(--surface);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      min-width: 205px;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 850;
+      letter-spacing: .08em;
+    }
+
+    .topnav {
+      margin-left: auto;
+      display: flex;
+    }
+
+    .topnav a {
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      border-left: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .09em;
+    }
+
+    .topnav a:hover {
+      background: var(--surface-blue);
+    }
+
+    main {
+      width: min(100% - 64px, 1480px);
+      margin: 0 auto;
+      padding: 30px 0 24px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(250px, .75fr);
+      gap: 28px;
+      margin-bottom: 22px;
+    }
+
+    .hero-copy {
+      min-height: 210px;
+      padding: 24px 28px;
+      background: white;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow {
+      padding: 3px 9px;
+      background: var(--orange);
+      color: white;
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .11em;
+    }
+
+    .coordinate,
+    .aside-label,
+    .card-index,
+    .panel-note {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: var(--blue-dark);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 5vw, 66px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 900;
+    }
+
+    .hero-statement {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: clamp(14px, 1.3vw, 17px);
+      font-weight: 600;
+    }
+
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      background: var(--surface-blue);
+      border: 1px solid #b8cde3;
+      box-shadow: var(--shadow);
+    }
+
+    .focus-title {
+      margin: 12px 0 5px;
+      font-size: 21px;
+      line-height: 1.25;
+    }
+
+    .focus-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .github-link {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding: 11px 13px;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .github-link:hover {
+      background: var(--blue-dark);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 1.9fr) minmax(270px, .85fr);
+      gap: 22px;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: 20px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 15px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .strength-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .strength-card {
+      min-width: 0;
+      padding: 15px 14px;
+      background: var(--surface-blue);
+      border: 1px solid #c5d8ed;
+      border-top: 3px solid var(--blue);
+      border-radius: 10px;
+    }
+
+    .card-index {
+      display: block;
+      margin-bottom: 9px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .evidence {
+      min-height: 58px;
+      margin: 0 0 12px;
+      color: #26364d;
+      font-size: 12px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-button {
+      min-height: 35px;
+      padding: 7px 10px;
+      background: white;
+      border: 1px solid var(--blue);
+      border-radius: 5px;
+      color: var(--blue-dark);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .detail-button:hover {
+      background: var(--blue-dark);
+      color: white;
+    }
+
+    .detail {
+      margin-top: 12px;
+      padding: 11px 0 0 17px;
+      border-top: 1px solid #b8cde3;
+      color: #26364d;
+      font-size: 11px;
+    }
+
+    .detail li + li {
+      margin-top: 7px;
+    }
+
+    .detail strong {
+      color: var(--blue-dark);
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .activity-item {
+      display: grid;
+      grid-template-columns: 35px minmax(0, 1fr);
+      gap: 11px;
+      padding: 12px;
+      background: #f8fafd;
+      border: 1px solid #d7e0eb;
+      border-radius: 9px;
+    }
+
+    .activity-number {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      background: #d9e9fa;
+      color: var(--blue-dark);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .activity-item h3 {
+      margin: 0 0 5px;
+      font-size: 13px;
+    }
+
+    .activity-item ul {
+      margin: 0;
+      padding-left: 16px;
+      color: #344258;
+      font-size: 11px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 9px;
+    }
+
+    @media (min-width: 1600px) {
+      main { padding-top: 42px; }
+      .hero-copy { min-height: 250px; padding: 30px 34px; }
+      .panel { padding: 25px; }
+      .strength-card { padding: 19px; }
+    }
+
+    @media (max-width: 900px) {
+      main { width: min(100% - 36px, 720px); }
+      .topbar { flex-wrap: wrap; }
+      .brand { min-height: 58px; }
+      .topnav {
+        width: 100%;
+        overflow-x: auto;
+        border-top: 1px solid var(--line);
+      }
+      .topnav a {
+        min-height: 44px;
+        flex: 1 0 auto;
+        justify-content: center;
+      }
+      .hero,
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+      .hero-aside { min-height: 150px; }
+    }
+
+    @media (max-width: 620px) {
+      main { width: min(100% - 28px, 480px); }
+      .strength-grid { grid-template-columns: 1fr; }
+      .evidence { min-height: 0; }
+      .panel { padding: 16px; }
+      .footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <main>
-    <header>
-      <h1>김유영</h1>
-      <p class="intro">문제를 책임지고 꼼꼼하게 분석해서 해결하는 보안 지망생입니다.</p>
-      <p class="intro"><a href="https://github.com/u0ing/about-me">GitHub 저장소 보기</a></p>
-    </header>
+  <header class="topbar">
+    <a class="brand" href="#top">YOUNG / SECURITY</a>
 
-    <div class="layout">
-      <section aria-labelledby="strength-title">
-        <h2 id="strength-title">강점</h2>
-        <div class="cards">
-          <article class="card">
+    <nav class="topnav" aria-label="페이지 메뉴">
+      <a href="#about">ABOUT</a>
+      <a href="#strengths">STRENGTHS</a>
+      <a href="#activities">ACTIVITIES</a>
+      <a href="https://github.com/u0ing/about-me"
+         target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="about">
+      <div class="hero-copy">
+        <div class="eyebrow-row">
+          <span class="eyebrow">SECURITY PORTFOLIO</span>
+          <span class="coordinate">
+            VULNERABILITY ANALYSIS / 2026
+          </span>
+        </div>
+
+        <h1>김유영</h1>
+        <p class="hero-statement">
+          문제를 책임지고 꼼꼼하게 분석해서 해결하는 보안 지망생입니다.
+        </p>
+      </div>
+
+      <aside class="hero-aside">
+        <div>
+          <span class="aside-label">CURRENT INTEREST / 01</span>
+          <p class="focus-title">
+            Vulnerability<br>Analysis
+          </p>
+          <p class="focus-copy">
+            취약점 분석에 관심을 두고 보안 역량을 쌓아가고 있습니다.
+          </p>
+        </div>
+
+        <a class="github-link"
+           href="https://github.com/u0ing/about-me"
+           target="_blank" rel="noopener noreferrer">
+          <span>GitHub 저장소 보기</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
+    </section>
+
+    <div class="dashboard">
+      <section class="panel" id="strengths">
+        <div class="panel-heading">
+          <h2>핵심 강점</h2>
+          <span class="panel-note">CORE STRENGTHS / 03</span>
+        </div>
+
+        <div class="strength-grid">
+
+          <article class="strength-card">
+            <span class="card-index">01 / ANALYSIS</span>
             <h3>분석력</h3>
-            <p class="result">근거: 남들이 놓친 단서를 찾아 잘못된 판단을 바로잡음</p>
-            <button type="button" aria-expanded="false" aria-controls="d1">자세히 보기</button>
-            <ul class="detail" id="d1" hidden>
-              <li>상황: 데이터 라벨러로 CCTV 영상을 검수하던 중 판단이 엇갈린 장면이 있었습니다.</li>
-              <li>행동: 영상을 다시 확인해 가려진 문에서 나온 사람인지를 단서로 근거를 찾았습니다.</li>
-              <li>결과: 그 근거로 잘못된 판단을 바로잡았습니다.</li>
+            <p class="evidence">
+              근거: 남들이 놓친 단서를 찾아 잘못된 판단을 바로잡음
+            </p>
+
+            <button class="detail-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="detail-analysis">
+              자세히 보기
+            </button>
+
+            <ul class="detail" id="detail-analysis" hidden>
+              <li>
+                <strong>상황:</strong>
+                데이터 라벨러로 CCTV 영상을 검수하던 중 판단이 엇갈린 장면이 있었습니다.
+              </li>
+              <li>
+                <strong>행동:</strong>
+                영상을 다시 확인해 가려진 문에서 나온 사람인지를 단서로 근거를 찾았습니다.
+              </li>
+              <li>
+                <strong>결과:</strong>
+                그 근거로 잘못된 판단을 바로잡았습니다.
+              </li>
             </ul>
           </article>
 
-          <article class="card">
+          <article class="strength-card">
+            <span class="card-index">02 / SOLUTION</span>
             <h3>해결력</h3>
-            <p class="result">근거: 3주로 잡힌 웹 구축을 1주 만에 끝냄</p>
-            <button type="button" aria-expanded="false" aria-controls="d2">자세히 보기</button>
-            <ul class="detail" id="d2" hidden>
-              <li>상황: 보안 프로젝트에서 웹이 먼저 완성돼야 다른 작업이 가능했고, 웹과 DB는 처음이었습니다.</li>
-              <li>행동: 연휴를 활용해 하루 단위로 만들 페이지와 기능을 나눠 계획했습니다.</li>
-              <li>결과: 1주 만에 웹 구축과 DB 연결을 마쳐 팀원들이 일정에 여유를 갖고 공격 실습과 로그 분석을 진행했습니다.</li>
+            <p class="evidence">
+              근거: 3주로 잡힌 웹 구축을 1주 만에 끝냄
+            </p>
+
+            <button class="detail-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="detail-solution">
+              자세히 보기
+            </button>
+
+            <ul class="detail" id="detail-solution" hidden>
+              <li>
+                <strong>상황:</strong>
+                보안 프로젝트에서 웹이 먼저 완성돼야 다른 작업이 가능했고, 웹과 DB는 처음이었습니다.
+              </li>
+              <li>
+                <strong>행동:</strong>
+                연휴를 활용해 하루 단위로 만들 페이지와 기능을 나눠 계획했습니다.
+              </li>
+              <li>
+                <strong>결과:</strong>
+                1주 만에 웹 구축과 DB 연결을 마쳐 팀원들이 일정에 여유를 갖고 공격 실습과 로그 분석을 진행했습니다.
+              </li>
             </ul>
           </article>
 
-          <article class="card">
+          <article class="strength-card">
+            <span class="card-index">03 / OWNERSHIP</span>
             <h3>책임감</h3>
-            <p class="result">근거: 데이터 검수 업무를 약 3년간 같은 기준으로 이어 감</p>
-            <button type="button" aria-expanded="false" aria-controls="d3">자세히 보기</button>
-            <ul class="detail" id="d3" hidden>
-              <li>상황: 데이터 라벨링·검수 업무는 매일 같은 기준으로 많은 양을 확인해야 했습니다.</li>
-              <li>행동: 오류가 나오면 넘기지 않고 원인을 따져 보고, 유형별로 분류해 정리했습니다.</li>
-              <li>결과: 약 3년간 여러 회사에서 검수 업무를 맡아 이어 갔습니다.</li>
+            <p class="evidence">
+              근거: 데이터 검수 업무를 약 3년간 같은 기준으로 이어 감
+            </p>
+
+            <button class="detail-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="detail-ownership">
+              자세히 보기
+            </button>
+
+            <ul class="detail" id="detail-ownership" hidden>
+              <li>
+                <strong>상황:</strong>
+                데이터 라벨링·검수 업무는 매일 같은 기준으로 많은 양을 확인해야 했습니다.
+              </li>
+              <li>
+                <strong>행동:</strong>
+                오류가 나오면 넘기지 않고 원인을 따져 보고, 유형별로 분류해 정리했습니다.
+              </li>
+              <li>
+                <strong>결과:</strong>
+                약 3년간 여러 회사에서 검수 업무를 맡아 이어 갔습니다.
+              </li>
             </ul>
           </article>
+
         </div>
       </section>
 
-      <aside class="side" aria-labelledby="activity-title">
-        <h2 id="activity-title">활동</h2>
-                <h3>관심 분야</h3>
-        <ul>
-          <li>취약점 분석</li>
-        </ul>
-        <h3>교육</h3>
-        <ul>
-          <li>SKT 뉴딜 보안 과정 (수강 중)</li>
-          <li>SK쉴더스 루키즈 (수료)</li>
-        </ul>
-        <h3>자격증</h3>
-        <ul>
-          <li>네트워크관리사 2급</li>
-          <li>리눅스마스터 2급</li>
-        </ul>
+      <aside class="panel" id="activities">
+        <div class="panel-heading">
+          <h2>활동</h2>
+          <span class="panel-note">ACTIVITIES / 03</span>
+        </div>
+
+        <div class="activity-list">
+
+          <section class="activity-item">
+            <span class="activity-number">01</span>
+            <div>
+              <h3>관심 분야</h3>
+              <ul>
+                <li>취약점 분석</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="activity-item">
+            <span class="activity-number">02</span>
+            <div>
+              <h3>교육</h3>
+              <ul>
+                <li>SKT 뉴딜 보안 과정 (수강 중)</li>
+                <li>SK쉴더스 루키즈 (수료)</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="activity-item">
+            <span class="activity-number">03</span>
+            <div>
+              <h3>자격증</h3>
+              <ul>
+                <li>네트워크관리사 2급</li>
+                <li>리눅스마스터 2급</li>
+              </ul>
+            </div>
+          </section>
+
+        </div>
       </aside>
     </div>
+
+    <footer class="footer">
+      <span>YOUNG / SECURITY PORTFOLIO</span>
+      <span>ANALYSIS · SOLUTION · RESPONSIBILITY</span>
+    </footer>
   </main>
 
   <script>
-    document.querySelectorAll('button[aria-controls]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var target = document.getElementById(btn.getAttribute('aria-controls'));
-        var open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!open));
-        target.hidden = open;
-        btn.textContent = open ? '자세히 보기' : '접기';
+    document.querySelectorAll('button[aria-controls]').forEach(function(button) {
+      button.addEventListener('click', function() {
+        var panel = document.getElementById(
+          button.getAttribute('aria-controls')
+        );
+
+        var isExpanded =
+          button.getAttribute('aria-expanded') === 'true';
+
+        button.setAttribute('aria-expanded', String(!isExpanded));
+        panel.hidden = isExpanded;
+        button.textContent = isExpanded ? '자세히 보기' : '접기';
       });
     });
   </script>
